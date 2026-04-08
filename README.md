@@ -45,6 +45,24 @@ symfony server:start
 - `redacteur@example.com` / `Redacteur123!`
 - `lecteur@example.com` / `Lecteur123!`
 
+## Acces rapide pour le jury
+
+Si le projet est ouvert avec MAMP dans `htdocs`, l'application est accessible sur:
+
+- `http://localhost/sympho/`
+- ou `http://localhost:8888/sympho/` selon la configuration MAMP
+
+Le projet redirige automatiquement vers `public/`.
+
+Pour une evaluation locale depuis le depot:
+
+```bash
+composer install
+php bin/console doctrine:database:create
+php bin/console doctrine:migrations:migrate -n
+php bin/console doctrine:fixtures:load -n
+```
+
 ## Sauvegarde
 
 Une commande de sauvegarde SQL est fournie:
