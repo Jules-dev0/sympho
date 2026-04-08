@@ -1,0 +1,229 @@
+:root {
+    --bg: #f6f1e8;
+    --surface: rgba(255, 255, 255, 0.82);
+    --surface-strong: #ffffff;
+    --ink: #1e1b18;
+    --muted: #6f665b;
+    --accent: #bc5b3a;
+    --accent-soft: #f2c7a4;
+    --line: rgba(30, 27, 24, 0.08);
+    --shadow: 0 20px 45px rgba(32, 23, 14, 0.08);
+}
+
+body.site-body {
+    background:
+        radial-gradient(circle at top left, rgba(188, 91, 58, 0.18), transparent 28%),
+        radial-gradient(circle at right 15%, rgba(242, 199, 164, 0.35), transparent 24%),
+        linear-gradient(180deg, #fbf7f1 0%, var(--bg) 100%);
+    color: var(--ink);
+    font-family: "Manrope", sans-serif;
+    min-height: 100vh;
+}
+
+.site-brand,
+.hero-title,
+.section-title,
+.page-title {
+    font-family: "Fraunces", serif;
+}
+
+.site-nav {
+    backdrop-filter: blur(14px);
+    background: rgba(246, 241, 232, 0.78);
+    border-bottom: 1px solid var(--line);
+}
+
+.site-brand {
+    font-size: 1.3rem;
+    letter-spacing: 0.02em;
+}
+
+.hero-shell {
+    padding: 1.5rem 0 0.5rem;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.hero-title,
+.page-title {
+    font-size: clamp(2.5rem, 4vw, 4.4rem);
+    line-height: 1.05;
+}
+
+.hero-copy {
+    font-size: 1.06rem;
+    color: var(--muted);
+    max-width: 46rem;
+}
+
+.highlight-card,
+.content-card,
+.sidebar-card,
+.login-card,
+.comment-box,
+.stack-item,
+.gallery-row {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.highlight-card {
+    padding: 1.6rem;
+}
+
+.highlight-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.highlight-list {
+    padding-left: 1.2rem;
+    margin: 1rem 0 0;
+    color: var(--muted);
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+}
+
+.section-title {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    margin: 0.3rem 0 0;
+}
+
+.content-card {
+    overflow: hidden;
+}
+
+.card-cover {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.placeholder-thumb {
+    background:
+        linear-gradient(135deg, rgba(188, 91, 58, 0.22), rgba(242, 199, 164, 0.58)),
+        repeating-linear-gradient(45deg, transparent 0 8px, rgba(255, 255, 255, 0.22) 8px 16px);
+}
+
+.stack-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.stack-item {
+    padding: 1.35rem 1.5rem;
+}
+
+.gallery-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 1rem;
+    padding: 1rem;
+    align-items: center;
+}
+
+.gallery-thumb {
+    width: 120px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+.sidebar-card,
+.login-card,
+.comment-box {
+    padding: 1.5rem;
+}
+
+.meta-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    color: var(--muted);
+}
+
+.content-prose {
+    color: #2e2924;
+    line-height: 1.8;
+}
+
+.content-prose h1,
+.content-prose h2,
+.content-prose h3,
+.content-prose h4 {
+    font-family: "Fraunces", serif;
+    margin-top: 1.5rem;
+}
+
+.content-prose img {
+    max-width: 100%;
+    border-radius: 1.25rem;
+    margin: 1rem 0;
+}
+
+.tag-chip {
+    background: rgba(188, 91, 58, 0.1);
+    border: 1px solid rgba(188, 91, 58, 0.18);
+    border-radius: 999px;
+    color: var(--accent);
+    display: inline-flex;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.35rem 0.75rem;
+}
+
+.gallery-figure {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow);
+    margin: 0;
+    padding: 1rem;
+}
+
+.login-hint {
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+}
+
+.form-control,
+.form-select,
+.trix-content,
+.trix-button-group {
+    border-radius: 1rem;
+}
+
+.site-footer {
+    border-top: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.42);
+}
+
+@media (max-width: 991px) {
+    .gallery-row {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-thumb {
+        width: 100%;
+        height: 220px;
+    }
+}

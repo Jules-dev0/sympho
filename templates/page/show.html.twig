@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ page.title }} | CMS DISII{% endblock %}
+{% block meta_description %}{{ page.metaDescription ?: parent() }}{% endblock %}
+
+{% block body %}
+    <section class="container py-5">
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <div class="small text-uppercase text-muted mb-3">{{ page.category.name }}</div>
+                <h1 class="page-title">{{ page.title }}</h1>
+                <div class="content-prose mt-4">{{ page.content|raw }}</div>
+
+                {% if page.children|length > 0 %}
+                    <div class="mt-5">
+                        <h2 class="h4 mb-3">Sous-pages</h2>
+                        <div class="list-group">
+                            {% for child in page.children %}
+                                {% if child.isPublished %}
+                                    <a href="{{ path('page_show', {slug: child.slug}) }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                        <span>{{ child.title }}</span>
+                                        <span class="small text-muted">{{ child.category.name }}</span>
+                                    </a>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="col-lg-4">
+                <aside class="sidebar-card">
+                    <div class="small text-muted">Informations</div>
+                    <ul class="meta-list mt-3">
+                        <li>Categorie: {{ page.category.name }}</li>
+                        <li>Auteur: {{ page.author ? page.author.fullName : 'Non renseigne' }}</li>
+                        <li>Mise a jour: {{ page.updatedAt|date('d/m/Y H:i') }}</li>
+                        {% if page.parent %}
+                            <li>Page parente: <a href="{{ path('page_show', {slug: page.parent.slug}) }}">{{ page.parent.title }}</a></li>
+                        {% endif %}
+                    </ul>
+                </aside>
+
+                {% if page.gallery %}
+                    {% set cover = page.gallery.images|first %}
+                    <div class="sidebar-card mt-4">
+                        <div class="small text-muted">Galerie associee</div>
+                        <h2 class="h5 mt-2">{{ page.gallery.name }}</h2>
+                        <p class="text-muted small">{{ page.gallery.description }}</p>
+                        {% if cover %}
+                            <img src="{{ asset('uploads/gallery/' ~ cover.path) }}" alt="{{ cover.caption ?: page.gallery.name }}" class="img-fluid rounded-4 mb-3">
+                        {% endif %}
+                        <a class="btn btn-outline-dark w-100" href="{{ path('gallery_show', {slug: page.gallery.slug}) }}">Voir la galerie</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ article.title }} | Blog{% endblock %}
+{% block meta_description %}{{ article.metaDescription ?: parent() }}{% endblock %}
+
+{% block body %}
+    <section class="container py-5">
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                    <span class="badge text-bg-light">{{ article.category.name }}</span>
+                    <span class="small text-muted">{{ article.publishedAt ? article.publishedAt|date('d/m/Y H:i') : article.createdAt|date('d/m/Y H:i') }}</span>
+                    <span class="small text-muted">Par {{ article.author ? article.author.fullName : 'Equipe CMS' }}</span>
+                </div>
+                <h1 class="page-title">{{ article.title }}</h1>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    {% for tag in article.tags %}
+                        <span class="tag-chip">{{ tag.name }}</span>
+                    {% endfor %}
+                </div>
+                <div class="content-prose mt-4">{{ article.content|raw }}</div>
+
+                <section class="mt-5">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <h2 class="h4 mb-0">Commentaires</h2>
+                        <span class="small text-muted">{{ comments|length }} valides</span>
+                    </div>
+
+                    {% if article.commentsEnabled %}
+                        <div class="comment-box mt-4">
+                            {% if app.user %}
+                                {{ form_start(commentForm) }}
+                                    {{ form_row(commentForm.content) }}
+                                    <button class="btn btn-dark">Envoyer pour moderation</button>
+                                {{ form_end(commentForm) }}
+                            {% else %}
+                                <p class="mb-3 text-muted">Connectez-vous pour laisser un commentaire.</p>
+                                <a class="btn btn-outline-dark" href="{{ path('app_login') }}">Se connecter</a>
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        <div class="alert alert-secondary mt-4 mb-0">Les commentaires sont desactives pour cet article.</div>
+                    {% endif %}
+
+                    <div class="stack-list mt-4">
+                        {% for comment in comments %}
+                            <article class="stack-item">
+                                <div class="d-flex justify-content-between flex-wrap gap-2">
+                                    <strong>{{ comment.displayAuthor }}</strong>
+                                    <span class="small text-muted">{{ comment.createdAt|date('d/m/Y H:i') }}</span>
+                                </div>
+                                <p class="mt-3 mb-0">{{ comment.content|nl2br }}</p>
+                            </article>
+                        {% else %}
+                            <p class="text-muted mt-4">Aucun commentaire approuve pour le moment.</p>
+                        {% endfor %}
+                    </div>
+                </section>
+            </div>
+            <div class="col-lg-4">
+                <aside class="sidebar-card">
+                    <div class="small text-muted">A retenir</div>
+                    <ul class="meta-list mt-3">
+                        <li>Statut: publie</li>
+                        <li>Commentaires: {{ article.commentsEnabled ? 'Actifs' : 'Desactives' }}</li>
+                        <li>Categorie: {{ article.category.name }}</li>
+                        <li>Tags: {{ article.tags|length }}</li>
+                    </ul>
+                </aside>
+            </div>
+        </div>
+    </section>
+{% endblock %}

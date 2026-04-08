@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Galeries | CMS DISII{% endblock %}
+
+{% block body %}
+    <section class="container py-5">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Phototheque</span>
+                <h1 class="section-title">Galeries photo</h1>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-2">
+            {% for gallery in galleries %}
+                {% set cover = gallery.images|first %}
+                <div class="col-md-6 col-xl-4">
+                    <article class="content-card h-100">
+                        {% if cover %}
+                            <img src="{{ asset('uploads/gallery/' ~ cover.path) }}" alt="{{ cover.caption ?: gallery.name }}" class="card-cover">
+                        {% else %}
+                            <div class="card-cover placeholder-thumb"></div>
+                        {% endif %}
+                        <div class="card-body p-4">
+                            <div class="small text-uppercase text-muted mb-2">{{ gallery.category }}</div>
+                            <h2 class="h4">{{ gallery.name }}</h2>
+                            <p class="text-muted">{{ gallery.description ?: 'Galerie photo du CMS.' }}</p>
+                            <div class="small text-muted mb-3">{{ gallery.imageCount }} image{{ gallery.imageCount > 1 ? 's' : '' }}</div>
+                            <a class="stretched-link link-dark fw-semibold" href="{{ path('gallery_show', {slug: gallery.slug}) }}">Voir la galerie</a>
+                        </div>
+                    </article>
+                </div>
+            {% else %}
+                <p class="text-muted">Aucune galerie disponible.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

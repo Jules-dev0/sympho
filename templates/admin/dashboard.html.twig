@@ -1,0 +1,71 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Tableau de bord CMS{% endblock %}
+
+{% block main %}
+    <div class="row g-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="text-muted small">Pages</div>
+                    <div class="display-6 fw-semibold">{{ pageCount }}</div>
+                    <div class="small text-success">{{ publishedPageCount }} publiees</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="text-muted small">Articles</div>
+                    <div class="display-6 fw-semibold">{{ articleCount }}</div>
+                    <div class="small text-success">{{ publishedArticleCount }} publies</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="text-muted small">Galeries</div>
+                    <div class="display-6 fw-semibold">{{ galleryCount }}</div>
+                    <div class="small text-muted">Gestion des images centralisee</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="text-muted small">Commentaires</div>
+                    <div class="display-6 fw-semibold">{{ pendingComments }}</div>
+                    <div class="small text-warning">En attente de moderation</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Priorites editoriales</h2>
+                    <ul class="mb-0">
+                        <li>Verifier les commentaires en attente avant publication.</li>
+                        <li>Maintenir les slugs et meta-descriptions a jour pour le SEO.</li>
+                        <li>Associer une galerie aux pages vitrines lorsque c est pertinent.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Acces rapide</h2>
+                    <div class="d-grid gap-2">
+                        <a class="btn btn-dark" href="{{ path('home') }}">Voir le site public</a>
+                        <a class="btn btn-outline-dark" href="{{ ea_url().setController('App\\\\Controller\\\\Admin\\\\ArticleCrudController').generateUrl() }}">Gerer les articles</a>
+                        <a class="btn btn-outline-dark" href="{{ ea_url().setController('App\\\\Controller\\\\Admin\\\\CommentCrudController').generateUrl() }}">Moderation des commentaires</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

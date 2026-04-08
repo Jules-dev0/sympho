@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ gallery.name }} | Galeries{% endblock %}
+
+{% block body %}
+    <section class="container py-5">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+            <div>
+                <span class="eyebrow">{{ gallery.category }}</span>
+                <h1 class="page-title mt-2">{{ gallery.name }}</h1>
+                <p class="text-muted mt-3 mb-0">{{ gallery.description }}</p>
+            </div>
+            <div class="small text-muted">{{ gallery.imageCount }} image{{ gallery.imageCount > 1 ? 's' : '' }}</div>
+        </div>
+
+        <div class="row g-4">
+            {% for image in gallery.images %}
+                <div class="col-md-6 col-xl-4">
+                    <figure class="gallery-figure">
+                        <img src="{{ asset('uploads/gallery/' ~ image.path) }}" alt="{{ image.caption ?: gallery.name }}" class="img-fluid rounded-4">
+                        {% if image.caption %}
+                            <figcaption class="small text-muted mt-2">{{ image.caption }}</figcaption>
+                        {% endif %}
+                    </figure>
+                </div>
+            {% else %}
+                <p class="text-muted">Cette galerie ne contient pas encore d image.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

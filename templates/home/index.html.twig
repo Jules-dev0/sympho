@@ -1,0 +1,114 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil | CMS DISII{% endblock %}
+
+{% block body %}
+    <section class="hero-shell">
+        <div class="container py-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="eyebrow">Symfony 7 + EasyAdmin</span>
+                    <h1 class="hero-title mt-3">Un CMS modulaire pour piloter pages, actualites et galeries photo.</h1>
+                    <p class="hero-copy mt-3">Ce projet repond au cahier des charges DISII avec gestion des roles, moderation des contenus, SEO, administration centralisee et front public prêt a l emploi.</p>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a class="btn btn-dark btn-lg" href="{{ path('admin') }}">Ouvrir l administration</a>
+                        <a class="btn btn-outline-dark btn-lg" href="{{ path('blog_index') }}">Voir le blog</a>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="highlight-card">
+                        <div class="highlight-label">Fonctionnalites livrees</div>
+                        <ul class="highlight-list">
+                            <li>Pages SEO avec arborescence et galerie associee</li>
+                            <li>Blog avec categories, tags et moderation des commentaires</li>
+                            <li>Galeries photo avec upload securise</li>
+                            <li>Roles `ROLE_ADMIN`, `ROLE_REDACTEUR`, `ROLE_USER`</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Pages publiees</span>
+                <h2 class="section-title">Rubriques en avant</h2>
+            </div>
+        </div>
+        <div class="row g-4 mt-1">
+            {% for page in latestPages %}
+                <div class="col-md-6 col-xl-4">
+                    <article class="content-card h-100">
+                        <div class="card-body p-4">
+                            <div class="badge text-bg-light mb-3">{{ page.category.name }}</div>
+                            <h3 class="card-title h4">{{ page.title }}</h3>
+                            <p class="text-muted">{{ page.metaDescription ?: page.content|striptags|slice(0, 120) ~ '...' }}</p>
+                            <a class="stretched-link link-dark fw-semibold" href="{{ path('page_show', {slug: page.slug}) }}">Lire la page</a>
+                        </div>
+                    </article>
+                </div>
+            {% else %}
+                <p class="text-muted">Aucune page publiee pour le moment.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="container py-2">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Blog</span>
+                        <h2 class="section-title">Derniers articles</h2>
+                    </div>
+                    <a class="link-dark fw-semibold" href="{{ path('blog_index') }}">Tout le blog</a>
+                </div>
+                <div class="stack-list mt-3">
+                    {% for article in latestArticles %}
+                        <article class="stack-item">
+                            <div class="small text-muted mb-2">{{ article.category.name }} · {{ article.publishedAt ? article.publishedAt|date('d/m/Y H:i') : article.createdAt|date('d/m/Y H:i') }}</div>
+                            <h3 class="h5 mb-2">{{ article.title }}</h3>
+                            <p class="mb-3 text-muted">{{ article.excerpt(150) }}</p>
+                            <a class="link-dark fw-semibold" href="{{ path('blog_show', {slug: article.slug}) }}">Lire l article</a>
+                        </article>
+                    {% else %}
+                        <p class="text-muted">Aucun article publie.</p>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Galeries</span>
+                        <h2 class="section-title">Visuels recents</h2>
+                    </div>
+                    <a class="link-dark fw-semibold" href="{{ path('gallery_index') }}">Toutes les galeries</a>
+                </div>
+                <div class="row g-3 mt-1">
+                    {% for gallery in latestGalleries %}
+                        {% set cover = gallery.images|first %}
+                        <div class="col-12">
+                            <article class="gallery-row">
+                                {% if cover %}
+                                    <img src="{{ asset('uploads/gallery/' ~ cover.path) }}" alt="{{ cover.caption ?: gallery.name }}" class="gallery-thumb">
+                                {% else %}
+                                    <div class="gallery-thumb placeholder-thumb"></div>
+                                {% endif %}
+                                <div>
+                                    <div class="small text-uppercase text-muted">{{ gallery.category }}</div>
+                                    <h3 class="h5 mb-1">{{ gallery.name }}</h3>
+                                    <p class="small text-muted mb-2">{{ gallery.description ?: 'Galerie photo associee au CMS.' }}</p>
+                                    <a class="link-dark fw-semibold" href="{{ path('gallery_show', {slug: gallery.slug}) }}">Explorer</a>
+                                </div>
+                            </article>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Aucune galerie disponible.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
